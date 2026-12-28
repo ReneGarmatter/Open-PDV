@@ -4,4 +4,6 @@ module com.renegarmatter.client {
 
     opens com.renegarmatter.client to javafx.fxml;
     exports com.renegarmatter.client;
+    exports com.renegarmatter.client.controller;
+    opens com.renegarmatter.client.controller to javafx.fxml;
 }

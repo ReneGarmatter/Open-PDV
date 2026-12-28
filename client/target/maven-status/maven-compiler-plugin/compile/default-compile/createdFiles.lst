@@ -1,4 +1,3 @@
-com/renegarmatter/client/HelloApplication.class
+com/renegarmatter/client/PDVApplication.class
+com/renegarmatter/client/controller/LoginController.class
 module-info.class
-com/renegarmatter/client/Launcher.class
-com/renegarmatter/client/HelloController.class
