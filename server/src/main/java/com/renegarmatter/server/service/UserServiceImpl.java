@@ -9,10 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import javax.swing.text.html.Option;
 import java.security.SecureRandom;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -22,14 +20,10 @@ public class UserServiceImpl implements UserService{
     private final PasswordEncoder passwordEncoder;
 
     private static final SecureRandom RANDOM = new SecureRandom();
-    private static final String PASSWORD_CHARS = "123456789";
-    private static final int PASSWORD_LENGTH = 6;
 
     @Override
-    public UserDto create(String username, Role role){
+    public UserDto create(String username, Role role, String password){
         String code = generateUserCode();
-        String password = generatePassword();
-
         User newUser = new User(
                 code,
                 username,
@@ -77,20 +71,15 @@ public class UserServiceImpl implements UserService{
         return userRepository.existsByRole(Role.ADMIN);
     }
 
+    @Override
+    public boolean userExists(String username){ return userRepository.existsByUsername(username);}
+
     // utils
     private String generateUserCode() {
         String code;
         do {
-            code = String.format("%06d", RANDOM.nextInt(1_000_000));
+            code = String.format("%04d", RANDOM.nextInt(10_000));
         } while (userRepository.existsByUsername(code));
         return code;
-    }
-
-    private String generatePassword() {
-        StringBuilder password = new StringBuilder(PASSWORD_LENGTH);
-        for (int i = 0; i < PASSWORD_LENGTH; i++) {
-            password.append(PASSWORD_CHARS.charAt(RANDOM.nextInt(PASSWORD_CHARS.length())));
-        }
-        return password.toString();
     }
 }

@@ -6,7 +6,8 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.PasswordField?>
+
+<?import com.renegarmatter.client.component.password.PasswordFieldWithToggle?>
 <VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.renegarmatter.client.controller.LoginController">
   <padding>
@@ -14,8 +15,8 @@
   </padding>
 
   <TextField promptText="username" maxWidth="250" fx:id="username"/>
-  <PasswordField promptText="password" maxWidth="250" fx:id="password"/>
+  <PasswordFieldWithToggle promptText="Senha" maxWidth="250" fx:id="passwordFieldWithToggle"/>
 
-  <Button text="Login" onAction="#onLoginButtonClick"/>
+  <Button text="Login" onAction="#onLoginButtonClick" fx:id="loginButton"/>
   <Label fx:id="feedback"/>
 </VBox>

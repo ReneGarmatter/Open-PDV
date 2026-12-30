@@ -10,7 +10,11 @@ import java.io.IOException;
 public class PDVApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(PDVApplication.class.getResource("login-view.fxml"));
+        String fxml;
+
+
+
+        FXMLLoader fxmlLoader = new FXMLLoader(PDVApplication.class.getResource("CashierView.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setScene(scene);
         stage.setMaximized(true);

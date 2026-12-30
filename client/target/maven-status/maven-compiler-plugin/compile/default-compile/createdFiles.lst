@@ -1,3 +1,16 @@
+com/renegarmatter/client/component/password/PasswordFieldWithToggle.class
+com/renegarmatter/client/controller/ProductsController.class
+com/renegarmatter/client/model/RegisterResponse.class
 com/renegarmatter/client/PDVApplication.class
-com/renegarmatter/client/controller/LoginController.class
+com/renegarmatter/client/service/RegisterService.class
+com/renegarmatter/client/controller/ReportsController.class
+com/renegarmatter/client/controller/LoginController$LoginRequest.class
 module-info.class
+com/renegarmatter/client/controller/LoginController.class
+com/renegarmatter/client/controller/UsersController.class
+com/renegarmatter/client/component/workspace/WorkspaceSelector.class
+com/renegarmatter/client/util/SceneHelper.class
+com/renegarmatter/client/controller/RegisterController.class
+com/renegarmatter/client/model/RegisterRequest.class
+com/renegarmatter/client/model/ApiClient.class
+com/renegarmatter/client/controller/CashierController.class
