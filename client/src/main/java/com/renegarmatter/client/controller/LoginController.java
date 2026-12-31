@@ -1,17 +1,12 @@
 package com.renegarmatter.client.controller;
 
 import com.renegarmatter.client.component.password.PasswordFieldWithToggle;
-import com.renegarmatter.client.model.ApiClient;
-import com.renegarmatter.client.model.LoginRequest;
-import com.renegarmatter.client.service.LoginService;
-import javafx.application.Platform;
-import javafx.beans.binding.Bindings;
+import com.renegarmatter.client.service.AuthenticationService;
+import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.text.Text;
 
 import java.net.http.HttpResponse;
-import java.util.Objects;
 
 public class LoginController {
     @FXML private TextField username;
@@ -20,18 +15,24 @@ public class LoginController {
 
     @FXML private PasswordFieldWithToggle passwordFieldWithToggle;
 
-    private LoginService loginService;
+    private final AuthenticationService authenticationService;
+
+    @Inject
+    public LoginController(AuthenticationService authenticationService) {
+        this.authenticationService = authenticationService;
+    }
 
     @FXML
     protected void onLoginButtonClick() {
         loginButton.setDisable(true);
 
-        loginService.sendLoginRequest(username.getText(), passwordFieldWithToggle.getText())
-                .whenComplete(this::handleLoginRequest);
+        authenticationService.sendLoginRequest(username.getText(), passwordFieldWithToggle.getText())
+                .whenComplete(this::handleLoginResponse);
     }
 
-    private void handleLoginRequest(HttpResponse<String> response, Throwable error){
+    private void handleLoginResponse(HttpResponse<String> response, Throwable error){
         loginButton.setDisable(false);
+
         if (error != null) {
             feedback.setText("Não foi possível conectar ao servidor");
         } else if (response.statusCode() == 200) {

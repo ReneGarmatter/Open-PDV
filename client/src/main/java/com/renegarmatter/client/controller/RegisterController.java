@@ -1,20 +1,16 @@
 package com.renegarmatter.client.controller;
 
 import com.renegarmatter.client.component.password.PasswordFieldWithToggle;
-import com.renegarmatter.client.model.ApiClient;
-import com.renegarmatter.client.model.RegisterRequest;
 import com.renegarmatter.client.model.RegisterResponse;
-import com.renegarmatter.client.service.RegisterService;
-import javafx.application.Platform;
-import javafx.beans.binding.Bindings;
+import com.renegarmatter.client.service.AuthenticationService;
+import jakarta.inject.Inject;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import java.net.http.HttpResponse;
 import java.net.http.HttpTimeoutException;
 import java.util.Objects;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
 public class RegisterController {
@@ -26,7 +22,12 @@ public class RegisterController {
     @FXML private PasswordFieldWithToggle passwordConfirmation;
     @FXML private PasswordFieldWithToggle passwordFieldWithToggle;
 
-    private RegisterService registerService;
+    private final AuthenticationService authenticationService;
+
+    @Inject
+    public RegisterController(AuthenticationService authenticationService) {
+        this.authenticationService = authenticationService;
+    }
 
     @FXML
     protected void onRegisterButtonClick() {
@@ -37,7 +38,7 @@ public class RegisterController {
         }
 
         registerButton.setDisable(true);
-        registerService.sendRegisterRequest(username.getText(), passwordFieldWithToggle.getText())
+        authenticationService.sendRegisterRequest(username.getText(), passwordFieldWithToggle.getText())
                 .whenComplete(this::handleRegisterResponse);
 
     }

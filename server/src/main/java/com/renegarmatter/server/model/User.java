@@ -34,41 +34,30 @@ public class User {
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
 
-    @Setter
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private Role role;
-
     @Column(nullable = false)
     private boolean active = true;
 
     @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "user_permissions",
+    @CollectionTable(name = "user_roles",
             joinColumns = @JoinColumn(name = "user_id"))
     @Enumerated(EnumType.STRING)
-    @Column(name = "permission")
-    @Getter(AccessLevel.NONE)
-    private Set<Permission> permissions = new HashSet<>();
+    @Column(name = "roles")
+    private Set<Role> roles = new HashSet<>();
 
-    public User(String userCode, String username, String passwordHash, Role role) {
+    public User(String userCode, String username, String passwordHash, Set<Role> roles) {
         this.userCode = userCode;
         this.username = username;
         this.passwordHash = passwordHash;
-        this.role = role;
+        this.roles = roles;
     }
 
-    public Set<Permission> getPermissions() {
-        if (role == Role.ADMIN) {
-            return EnumSet.allOf(Permission.class);
-        } else if (role == Role.CASHIER) {
-            return EnumSet.of(Permission.CREATE_SALE);
-        }
-        return Set.copyOf(permissions);
+    public String[] getStringRoles(){
+        return roles.stream().map(Role::name).toArray(String[]::new);
     }
 
-    public void replacePermissions(Set<Permission> newPermissions) {
-        permissions.clear();
-        permissions.addAll(newPermissions);
+    public void replacePermissions(Set<Role> newRoles) {
+        roles.clear();
+        roles.addAll(newRoles);
     }
 
     public void deactivate() {

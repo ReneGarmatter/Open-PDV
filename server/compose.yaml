@@ -1,14 +1,15 @@
 services:
-  postgres:
-    image: 'postgres:18'
+  db:
+    image: postgres:18
+    restart: unless-stopped
     environment:
-      - 'POSTGRES_DB=mydatabase'
-      - 'POSTGRES_PASSWORD=secret'
-      - 'POSTGRES_USER=myuser'
+      POSTGRES_DB: pdv
+      POSTGRES_USER: pdv
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - '5433:5432'
+      - "127.0.0.1:5433:5432"
     volumes:
-      - 'pgdata:/var/lib/postgresql'
+      - dados_pdv:/var/lib/postgresql
 
 volumes:
-  pgdata:
+  dados_pdv:

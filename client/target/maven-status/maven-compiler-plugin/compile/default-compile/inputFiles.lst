@@ -7,9 +7,11 @@
 /home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/controller/RegisterController.java
 /home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/controller/ReportsController.java
 /home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/controller/UsersController.java
-/home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/model/ApiClient.java
+/home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/model/LoginRequest.java
 /home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/model/RegisterRequest.java
 /home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/model/RegisterResponse.java
-/home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/service/RegisterService.java
+/home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/service/ApiClient.java
+/home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/service/AuthenticationService.java
+/home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/service/UserService.java
 /home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/com/renegarmatter/client/util/SceneHelper.java
 /home/rene/Workspace/Projeto/Open-PDV/client/src/main/java/module-info.java

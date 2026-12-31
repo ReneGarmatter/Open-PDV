@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -22,13 +23,13 @@ public class UserServiceImpl implements UserService{
     private static final SecureRandom RANDOM = new SecureRandom();
 
     @Override
-    public UserDto create(String username, Role role, String password){
+    public UserDto create(String username, Set<Role> roles, String password){
         String code = generateUserCode();
         User newUser = new User(
                 code,
                 username,
                 passwordEncoder.encode(password),
-                role
+                roles
         );
         User saved = userRepository.save(newUser);
 
@@ -68,7 +69,7 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public boolean adminExists(){
-        return userRepository.existsByRole(Role.ADMIN);
+        return userRepository.existsByRolesContaining(Role.ADMIN);
     }
 
     @Override

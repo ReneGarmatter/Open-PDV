@@ -1,6 +1,7 @@
-package com.renegarmatter.client.model;
+package com.renegarmatter.client.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.inject.Singleton;
+import tools.jackson.databind.ObjectMapper;
 
 import java.net.CookieManager;
 import java.net.URI;
@@ -10,6 +11,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 
+@Singleton
 public class ApiClient {
     private static final String BASE_URL = "http://localhost:8080";
     private static final ObjectMapper MAPPER = new ObjectMapper();
@@ -18,10 +20,10 @@ public class ApiClient {
             .cookieHandler(new CookieManager())
             .build();
 
-    public static CompletableFuture<HttpResponse<String>> post(String path, Object body) {
+    public CompletableFuture<HttpResponse<String>> post(String path, Object body) {
         try {
             HttpRequest request = HttpRequest.newBuilder(URI.create(BASE_URL + path))
-                    .timeout(Duration.ofSeconds(5))
+                    .timeout(Duration.ofSeconds(10))
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(MAPPER.writeValueAsString(body)))
                     .build();

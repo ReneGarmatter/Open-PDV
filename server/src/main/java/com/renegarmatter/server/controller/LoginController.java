@@ -7,6 +7,8 @@ import com.renegarmatter.server.model.Role;
 import com.renegarmatter.server.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,18 +21,19 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.EnumSet;
+import java.util.Set;
+
 @RestController
+@RequiredArgsConstructor
 public class LoginController {
 
-    private UserService userService;
+    private final UserService userService;
 
     private final AuthenticationManager authenticationManager;
-    private final SecurityContextRepository securityContextRepository =
-            new HttpSessionSecurityContextRepository();
+    private final SecurityContextRepository securityContextRepository;
 
-    public LoginController(AuthenticationManager authenticationManager) {
-        this.authenticationManager = authenticationManager;
-    }
+
 
     @PostMapping("/login")
     public ResponseEntity<Void> login(@RequestBody LoginRequest loginRequest,
@@ -73,8 +76,9 @@ public class LoginController {
         if(userService.userExists(username))
             throw new IllegalArgumentException("Esse nome de usuário já está cadastrado");
 
-        Role role = userService.adminExists() ? Role.CASHIER : Role.ADMIN;
-        UserDto saved = userService.create(username, role, password);
+        Set<Role> roles = userService.adminExists() ?
+                EnumSet.allOf(Role.class) : EnumSet.of(Role.CASHIER);
+        UserDto saved = userService.create(username, roles, password);
 
         return ResponseEntity.ok(new RegisterResponse(saved.getUserCode()));
     }
